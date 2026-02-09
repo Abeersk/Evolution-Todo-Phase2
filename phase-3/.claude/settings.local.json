@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.specify/scripts/bash/setup-plan.sh --json)",
+      "Bash(.specify/scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks)",
+      "Bash(powershell -Command \"Stop-Process -Id 17080 -Force -ErrorAction SilentlyContinue; echo ''Process stopped''\")",
+      "Bash(curl -X POST \"http://localhost:8000/api/v1/auth/login\" -H \"Content-Type: application/json\" -d \"{\"\"email\"\":\"\"test@example.com\"\",\"\"password\"\":\"\"testpassword\"\"}\")",
+      "Bash(dir \"frontend\\\\app\\\\\\(auth\\\\\\)\\\\signup\")",
+      "Bash(curl -X POST http://localhost:8000/api/v1/auth/register -H \"Content-Type: application/json\" -d \"{\"\"email\"\":\"\"test@example.com\"\",\"\"password\"\":\"\"password123\"\",\"\"name\"\":\"\"Test User\"\"}\")",
+      "Bash(.specify/scripts/bash/check-prerequisites.sh:*)"
+    ]
+  }
+}
